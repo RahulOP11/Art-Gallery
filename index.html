@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> RP Artscape : Art Gallery Management</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f8f9fa;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10zm10 8c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm40 40c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      background-size: 200% 200%;
+      animation: gradient-animation 10s ease infinite;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+    }
+    
+    .header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    @keyframes gradient-animation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .header h1 {
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+      position: relative;
+      min-height: calc(100vh - 100px);
+    }
+
+    .login-container {
+      width: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background-color: #f8f9fa;
+      z-index: 2;
+    }
+
+    .login-box {
+      width: 320px;
+      padding: 30px;
+      background-color: white;
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%236366f1' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E"),
+                  linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.98));
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      transform: translateY(0);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(99, 102, 241, 0.1);
+      backdrop-filter: blur(3px);
+    }
+
+    .login-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-family: 'Playfair Display', serif;
+      color: #333;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .login-box h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, #6366F1, #8B5CF6);
+      border-radius: 3px;
+    }
+
+    .login-box label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .login-box select,
+    .login-box input {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      background-color: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(5px);
+    }
+
+    .login-box select:focus,
+    .login-box input:focus {
+      outline: none;
+      border-color: #6366F1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      background-color: white;
+    }
+
+    .login-box .error-message {
+      color: #e53e3e;
+      font-size: 12px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .login-box .forgot-password {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    .login-box .forgot-password a {
+      color: #6366F1;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .login-box .forgot-password a:hover {
+      color: #4F46E5;
+      text-decoration: underline;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #6366F1, #4F46E5);
+      border: none;
+      color: white;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+      letter-spacing: 0.5px;
+    }
+
+    .login-box button:hover {
+      background: linear-gradient(135deg, #4F46E5, #4338CA);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+    }
+    
+    .login-box button:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 5px rgba(99, 102, 241, 0.4);
+    }
+
+    /* Glow effect for buttons */
+    .login-box button::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+      transform: scale(0);
+      transition: transform 0.5s ease-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .login-box button:hover::before {
+      transform: scale(1);
+      opacity: 0;
+    }
+
+    .signup-link {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .signup-link a {
+      color: #6366F1;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .signup-link a:hover {
+      color: #4F46E5;
+      text-decoration: underline;
+    }
+
+    .art-container {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #0c0c0c 0%, #000000 100% , rgb(0, 0, 0));
+      background-size: 200% 200%;
+      animation: gradient-shift 15s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .art-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 50% 10%, rgba(255, 0, 0, 0.06) 3px, transparent 3px),
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.04) 2px, transparent 2px),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.03) 49%, rgba(255, 255, 255, 0.03) 51%, transparent 52%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Ccircle cx='7' cy='7' r='3'/%3E%3Ccircle cx='53' cy='7' r='2'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Ccircle cx='7' cy='53' r='2'/%3E%3Ccircle cx='53' cy='53' r='3'/%3E%3Cpath d='M15 15l6 6m-6 0l6-6m24 0l6 6m-6 0l6-6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-size: 40px 40px, 80px 80px, 120px 120px, 60px 60px, 100px 100px, 200px 200px, 60px 60px;
+      background-position: 0 0, 20px 20px, 40px 40px, 10px 50px, 70px 10px, 0 0, 0 0;
+      animation: pattern-move 20s linear infinite;
+      z-index: 1;
+      opacity: 0.6;
+    }
+
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pattern-move {
+      0% { 
+        background-position: 0 0, 20px 20px, 40px 40px, 10px 50px, 70px 10px, 0 0, 0 0; 
+      }
+      25% { 
+        background-position: 10px 10px, 30px 10px, 50px 30px, 0px 40px, 80px 0px, 50px 50px, 10px 10px; 
+      }
+      50% { 
+        background-position: 20px 20px, 40px 0px, 60px 20px, -10px 30px, 90px -10px, 100px 100px, 20px 20px; 
+      }
+      75% { 
+        background-position: 10px 30px, 50px 30px, 70px 10px, -20px 20px, 100px 20px, 150px 50px, 30px 10px; 
+      }
+      100% { 
+        background-position: 0 0, 20px 20px, 40px 40px, 10px 50px, 70px 10px, 0 0, 0 0; 
+      }
+    }
+
+    .art-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.1);
+      z-index: 1;
+    }
+
+    /* Slideshow container */
+    .slideshow-container {
+      width: 500px;
+      height: 400px;
+      position: relative;
+      z-index: 2;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      background: rgb(255, 253, 253);
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide.active {
+      display: block;
+      animation: slideIn 1s ease-in-out;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes slideIn {
+      0% {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Navigation dots */
+    .dots-container {
+      text-align: center;
+      margin-top: 20px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .dot {
+      height: 12px;
+      width: 12px;
+      margin: 0 5px;
+      background-color: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dot.active,
+    .dot:hover {
+      background-color: #ffffff;
+    }
+
+    /* Sparkle Effect */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 2s linear infinite;
+      z-index: 3;
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0); }
+    }
+
+    /* Loading animation */
+    .loader-container {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.8);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .loader {
+      width: 80px;
+      height: 80px;
+      border: 5px solid rgba(99, 102, 241, 0.2);
+      border-radius: 50%;
+      border-top: 5px solid #6366F1;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Add error styling for inputs */
+    .input-error {
+      border-color: #e53e3e !important;
+      box-shadow: 0 0 0 2px rgba(229, 62, 62, 0.2) !important;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column;
+      }
+      
+      .login-container,
+      .art-container {
+        width: 100%;
+      }
+      
+      .slideshow-container {
+        width: 350px;
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>RP Artscape - ART GALLERY MANAGEMENT</h1>
+  </div>
+  
+  <div class="main-container">
+    <div class="login-container">
+      <div class="login-box">
+        <h2>Login</h2>
+        <form action="login.php" method="POST">
+          <label for="role">Login as:</label>
+          <select name="role" id="role">
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+          </select>
+
+          <label for="username">Username:</label>
+          <input type="text" name="username" id="username" placeholder="Enter your username">
+
+          <label for="password">Password:</label>
+          <input type="password" name="password" id="password" placeholder="Enter your password">
+
+          <button type="submit">Login</button>
+        </form>
+         
+        <div class="signup-link">
+          <p>Don't have an account? <a href="signup.php">Sign up</a></p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="art-container">
+      <h1 style="color: #fff; font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 400; margin-bottom: 30px; text-align: center; z-index:2; position:relative;">Login to view all the artworks</h1>
+      <div class="slideshow-container">
+        <div class="slide active">
+          <img src="images/art1.jpg" alt="Artwork 1">
+        </div>
+        <div class="slide">
+          <img src="images/art2.jpg" alt="Artwork 2">
+        </div>
+        <div class="slide">
+          <img src="images/art3.jpg" alt="Artwork 3">
+        </div>
+        <div class="slide">
+          <img src="images/art4.jpg" alt="Artwork 4">
+        </div>
+        <div class="slide">
+          <img src="images/art5.jpg" alt="Artwork 5">
+        </div>
+        <div class="slide">
+          <img src="images/art6.jpg" alt="Artwork 6">
+        </div>
+        <div class="slide">
+          <img src="images/art7.jpg" alt="Artwork 7">
+        </div>
+        <div class="slide">
+          <img src="images/art8.jpg" alt="Artwork 8">
+        </div>
+        <div class="slide">
+          <img src="images/art9.jpg" alt="Artwork 9">
+        </div>
+      </div>
+      
+      <div class="dots-container">
+        <span class="dot active" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <span class="dot" onclick="currentSlide(5)"></span>
+        <span class="dot" onclick="currentSlide(6)"></span>
+        <span class="dot" onclick="currentSlide(7)"></span>
+        <span class="dot" onclick="currentSlide(8)"></span>
+        <span class="dot" onclick="currentSlide(9)"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let slideIndex = 1;
+    showSlide(slideIndex);
+
+    // Auto-advance slides every 3 seconds
+    setInterval(() => {
+      slideIndex++;
+      if (slideIndex > 9) slideIndex = 1;
+      showSlide(slideIndex);
+    }, 3000);
+
+    function currentSlide(n) {
+      showSlide(slideIndex = n);
+    }
+
+    function showSlide(n) {
+      let slides = document.getElementsByClassName("slide");
+      let dots = document.getElementsByClassName("dot");
+      
+      if (n > slides.length) {slideIndex = 1}
+      if (n < 1) {slideIndex = slides.length}
+      
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].classList.remove("active");
+      }
+      
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].classList.remove("active");
+      }
+      
+      slides[slideIndex-1].classList.add("active");
+      dots[slideIndex-1].classList.add("active");
+    }
+
+    // Add sparkle effects randomly
+    function createSparkle() {
+      const artContainer = document.querySelector('.art-container');
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      
+      // Random position within the art container
+      sparkle.style.left = Math.random() * 100 + '%';
+      sparkle.style.top = Math.random() * 100 + '%';
+      
+      artContainer.appendChild(sparkle);
+      
+      // Remove sparkle after animation
+      setTimeout(() => {
+        sparkle.remove();
+      }, 2000);
+    }
+
+    // Create sparkles periodically
+    setInterval(createSparkle, 800);
+  </script>
+</body>
+</html>
