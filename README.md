@@ -50,7 +50,8 @@ The **Art Gallery Management System** is designed to simplify gallery operations
   </tr>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/bf75a0a9-d6c4-45e0-b362-5aef4b7fd174" width="450"/></td>
-    <td><img src="https://github.com/user-attachments/assets/6a88e73c-0651-4585-9520-d36f92e4a1b9" width="450"/></td>
+   <td> <img src="https://github.com/user-attachments/assets/42b67450-d4e2-479f-b531-b831b489538b"  width="450"/></td>
+
   </tr>
   <tr>
     <td colspan="2" align="center">
